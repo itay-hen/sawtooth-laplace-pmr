@@ -1,0 +1,2 @@
+involutions checked 1699
+hard-core identities, orbit sizes, row bounds and pair budgets passed

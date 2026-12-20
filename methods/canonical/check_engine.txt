@@ -1,0 +1,15 @@
+a density 0.2626094721477771 +- 0.00036111267133321387 pulls, m density P0 [-1.75448445 -1.23343705  1.44037643]
+b density 0.4770059351644021 +- 0.0005707880613587947 pulls, m density P0 [ 1.93301376  0.45188501 -2.16843275]
+c density 0.29622365595183126 +- 0.0003933079001452599 pulls, m density P0 [-1.84237373 -0.18623417  1.85625479]
+d density 0.3442531410211708 +- 0.00035511169078483084 pulls, m density P0 [-0.21406216  0.3146043   0.40147108]
+j density 0.37218584257761667 +- 0.0014297299861617846 pulls, m density P0 [-0.03886855  0.37707424  0.07520118]
+blocks 4680 retained attempts 415200000 largest block discrepancy 1.0000056338554941e-12 audits 59580 maximum diagnostic 3.66284780284e-12
+a L 4 beta 1 microseconds [0.0864 0.1234 0.1219 0.1589 0.1361 0.1411] baseline/UPMR 0.7 Opitz/UPMR 0.988
+b L 4 beta 2 microseconds [0.1817 0.264  0.22   0.3912 0.3389 0.1838] baseline/UPMR 0.688 Opitz/UPMR 0.833
+c L 6 beta 2 microseconds [0.1466 0.1879 0.1853 0.3336 0.2202 0.1672] baseline/UPMR 0.78 Opitz/UPMR 0.986
+d L 6 beta 4 microseconds [0.3486 0.3198 0.3094 0.7591 0.4397 0.1744] baseline/UPMR 1.09 Opitz/UPMR 0.967
+e L 8 beta 2 microseconds [0.2956 0.2934 0.3007 0.6547 0.4243 0.1839] baseline/UPMR 1.007 Opitz/UPMR 1.025
+f L 16 beta 2 microseconds [0.5534 0.4297 0.4478 1.3328 0.7088 0.1995] baseline/UPMR 1.288 Opitz/UPMR 1.042
+g L 32 beta 2 microseconds [1.1238 0.6451 0.7845 3.0768 1.1922 0.2065] baseline/UPMR 1.742 Opitz/UPMR 1.216
+h L 64 beta 2 microseconds [2.7697 1.251  1.673  6.9527 2.1918 0.2031] baseline/UPMR 2.214 Opitz/UPMR 1.337
+i L 16 beta 4 microseconds [2.4237 1.0082 1.2563 5.2313 2.0055 0.2262] baseline/UPMR 2.404 Opitz/UPMR 1.246

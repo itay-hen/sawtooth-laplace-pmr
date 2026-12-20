@@ -1,0 +1,2 @@
+alpha 1 words 5748 odd 3966 max_abs 5.32907e-15
+alpha 2 words 3558 odd 2676 max_abs 7.10543e-15

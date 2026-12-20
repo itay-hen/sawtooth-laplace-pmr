@@ -1,0 +1,19 @@
+The joint-unitary case turns on a constraint from the second excitation. To see it, write the transformed absorption interaction as $-g\sum_j b_j M_j$ with $M_j$ acting on the emitters. Its matrices must be nonnegative. If $N'_e$ is the transformed emitter number, $\sum_jM_jM_j^\dagger=N'_e$ and $\sum_j M_j^\dagger M_j=LI-N'_e$. Both sums are entrywise nonnegative. Hence $N'_e$ is diagonal, and one may order the states by excitation count. In the fixed-sector version this ordering is available by assumption.
+
+Let $U=(u_1,\ldots,u_L)$ give the new one-emitter-excitation basis in site coordinates and $V$ the photon rotation, with $B_u=VBV^\dagger$. The emission vectors are now the nonnegative orthonormal columns of $C=VP^TU$. Put $A'=U^\dagger A U$. Then $C^\dagger B_u C=tA'$ and the top projector compresses to $G'=2(4I-A')^{-1}$. It suffices to control the sparsity of $A'$.
+
+Consider $T_i=\sum_j C_{ji}M_j$ restricted from one excitation to two. These nonnegative matrices represent the raising operators $\sum_a U_{ai}\sigma_a^+$. Since $\sum_i T_i^\dagger T_i=(L-1)I$, each term is diagonal. The hard-core constraint gives
+\begin{equation}
+ T_i^\dagger T_i
+ =U^\dagger[I+u_i u_i^\dagger-2\operatorname{diag}(|U_{ai}|^2)]U.
+\end{equation}
+Every $u_j$ is therefore an eigenvector of every displayed diagonal matrix inside the brackets. Columns have constant modulus on their supports and overlapping supports coincide. This decomposes $U$ into square blocks of equal-modulus entries.
+
+A second constraint limits the blocks to size two. In a block of size $m$ the scalar product of two double raises from the vacuum equals
+\begin{equation}
+ \delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}-
+ 2\sum_a\overline{U_{ai}U_{aj}}U_{ak}U_{al}\ge0 .
+\end{equation}
+For fixed $i,j$ the sum times $m$ is unitary in $k,l$. It has ones at $(i,j),(j,i)$ and all remaining entries are nonpositive, forcing the unsaturated submatrix to be minus a permutation. The resulting pointwise column products are inconsistent for $m\ge3$ (SM).
+
+Finally, $UU^T$ is a phased involution commuting with the cycle adjacency. Its two-site orbits, if present, are connected in a path or cycle by matchings. The transformed matchings are nonnegative unitaries, hence permutations. Each connected block of $A'$ has at least $(L-2)/2$ sites and each row has at most four nonzeros. At least one block has projector support budget no larger than its size. The preceding inverse argument applies since its size is at least eight and each inverse row has at most five nonzeros. This proves the claimed obstruction. The two-excitation condition matters. In the one-excitation sector alone the emitters can rotate into momentum modes along with the photons, leaving independent blocks with removable hopping phases.

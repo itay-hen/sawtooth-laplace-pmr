@@ -1,0 +1,4 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+numpy scipy matplotlib sympy
+2.3.5 1.17.0 3.10.8 1.14.0

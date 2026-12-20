@@ -1,0 +1,34 @@
+size00 standardized residuals [ 0.76963283 -0.23263844 -0.83366524]
+size01 standardized residuals [-0.87579595 -1.11075293  0.74438794]
+size02 standardized residuals [ 0.6379291   0.11075731 -0.13536338]
+size03 standardized residuals [ 1.0615563  -0.50009121 -0.87439422]
+test6 standardized residuals [ 0.69810349 -1.97948901 -0.30736805]
+test7 standardized residuals [-0.0429325  -0.89373048  0.0256563 ]
+test8 standardized residuals [0.1988357  0.70604863 1.17822714]
+size12 test5 independent batch difference (SE) [ 0.17168085 -1.96366198  0.93946788]
+size17 test3 independent batch difference (SE) [-0.98780264 -0.43426764 -0.3860335 ]
+test1 lag 1 correlations per chain
+0.240 -0.158 0.305
+0.032 0.157 0.251
+0.482 -0.008 0.370
+0.279 0.256 0.315
+test3 lag 1 correlations per chain
+-0.072 -0.205 -0.052
+0.021 0.156 -0.121
+0.157 0.121 -0.123
+0.269 0.265 0.471
+test5 lag 1 correlations per chain
+-0.038 0.028 -0.015
+-0.086 0.058 0.006
+-0.097 -0.024 0.121
+0.124 0.050 0.087
+size12 lag 1 correlations per chain
+0.131 0.122 -0.034
+-0.022 0.345 -0.003
+0.004 -0.010 0.082
+-0.038 0.324 -0.033
+size17 lag 1 correlations per chain
+-0.036 0.063 0.116
+0.116 0.061 0.020
+0.174 -0.039 0.023
+0.158 0.238 0.345

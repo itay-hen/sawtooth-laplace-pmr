@@ -1,0 +1,7 @@
+prod/hen_2_0.dat 0.0
+prod/heat_2_0.dat 0.0
+prod/heat_6_0.dat 0.0
+prod/local_2_0.dat 0.0
+prod/local_6_0.dat 0.0
+prod/cycle_2_0.dat 0.0
+prod/bridge_2_0.dat 0.0

@@ -1,0 +1,59 @@
+Chains, bins, settings by label, number residual 1130 20454 330 9.240466170012951e-10
+lab
+bkt       112
+comm       32
+deep       48
+ed         12
+edge      128
+eos        84
+fluid      40
+gap       104
+hole       80
+low        18
+mode       76
+mott       24
+off        48
+part       48
+pilot      72
+repeat     12
+sat       108
+tip        84
+Name: r, dtype: int64
+lab in ["sat","deep","off"] and mu>=.9 34
+n median |z|, max |z|, count exceeding 3 0.83 2.16 0
+D median |z|, max |z|, count exceeding 3 0.54 2.37 0
+atom median |z|, max |z|, count exceeding 3 0.99 2.15 0
+W median |z|, max |z|, count exceeding 3 0.38 2.61 0
+lab in ["comm","mode","fluid"] and mu!=.62 33
+n median |z|, max |z|, count exceeding 3 0.58 1.93 0
+D median |z|, max |z|, count exceeding 3 0.57 1.87 0
+atom median |z|, max |z|, count exceeding 3 0.7 2.38 0
+W median |z|, max |z|, count exceeding 3 0.58 3.69 1
+lab=="hole" and B>=512 12
+lo median |z|, max |z|, count exceeding 3 0.67 1.51 0
+lab=="part" and B>=512 12
+hi median |z|, max |z|, count exceeding 3 0.62 1.96 0
+lab=="bkt" 28
+n median |z|, max |z|, count exceeding 3 0.73 2.08 0
+D median |z|, max |z|, count exceeding 3 1.09 1.99 0
+atom median |z|, max |z|, count exceeding 3 0.61 2.46 0
+W median |z|, max |z|, count exceeding 3 0.61 2.28 0
+Worst high-density drifts
+lab  L  B   v   mu         n     n_se        nz
+sat  8 48 2.0 0.90  5.269069 0.003711 -2.158395
+sat  8 48 2.0 0.96 32.054850 0.018734 -2.117316
+lab  L  B   v   mu        D     D_se       Dz
+sat 16 80 2.0 0.90 0.442600 0.006038 2.365925
+sat 16 80 2.0 0.94 0.788036 0.009111 2.208367
+ lab  L   B   v   mu     atom  atom_se     atomz
+mode 16 192 2.0 0.98 0.519671 0.000042 -2.379018
+ off  8  40 1.0 0.94 0.557555 0.000246 -2.148270
+Thermal comparisons at fixed L
+ lab  L   B          n     n_se       Ds    Ds_se     atom     Frac  Frac_se
+deep 16 256 126.686020 0.014969 0.220020 0.002122 0.519610      NaN      NaN
+deep 24 192 126.693815 0.018457 0.223758 0.001296 0.519626      NaN      NaN
+mode  8 192 126.728838 0.050364 0.223885 0.001529 0.519677 1.001476 0.002742
+mode 16 192 126.708943 0.026152 0.220977 0.002272 0.519671 1.002165 0.005112
+ sat  8  48 127.422977 0.060221 0.223476 0.001483 0.519899      NaN      NaN
+ sat 12 144 126.775003 0.022717 0.224070 0.002326 0.519674      NaN      NaN
+ sat 16  80 127.020861 0.048625 0.221557 0.002002 0.519712      NaN      NaN
