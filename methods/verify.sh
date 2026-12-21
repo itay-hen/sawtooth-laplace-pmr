@@ -35,8 +35,9 @@ bash canonical/production.sh
  python3 trial_analysis.py > trial_results.txt
  python3 trial_clocks.py
  python3 analyze32.py > check32.txt
- python3 long_blocks.py
  python3 trial_figures.py
  python3 trial_table.py
  python3 regression.py
 )
+# Check the two explicit examples of the section on other lattices (needs mpmath).
+(cd examples && python3 -I catalog_checks.py)

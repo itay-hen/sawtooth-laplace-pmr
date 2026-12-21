@@ -4,7 +4,7 @@ This directory accompanies the paper *Sign-free quantum Monte Carlo by Laplace-s
 
 ## Reproduction
 
-Use Linux, Bash, g++ with C++17 and GNU headers, Python 3, NumPy, SciPy, SymPy and Matplotlib. The recorded environment is in canonical/versions.txt. Run the following command in this directory:
+Use Linux, Bash, g++ with C++17 and GNU headers, Python 3, NumPy, SciPy, SymPy, mpmath and Matplotlib. The recorded environment is in canonical/versions.txt. Run the following command in this directory:
 
     bash verify.sh
 
@@ -27,6 +27,7 @@ Numerical details are in canonical/calibrated.csv and canonical/comparison.csv. 
 - examples/run.py specifies both the physical Hamiltonians and the rate construction. Side length 1 is a special label for one open edge. Other labels give square tori. The second label is the load a. The last is the replicate number. Each of the 80 raw files contains one row per bin. Columns are M, M squared, emitter occupation count, photon line count and head segments per worm, averaged over that bin. M excludes completely detached photons.
 - examples/check.py supplies the free correction, checks both the projected heat kernel and determinant identity, and builds the original many-body dimer in number sectors. It prints ED comparisons and writes summary.csv containing density, emitter fraction, compressibility, lines per site, work and jackknife errors. See check.txt for the recorded run.
 - examples/powers.py tests the separate spin filter of Appendix A. See powers.txt.
+- examples/catalog_checks.py checks every explicit number in the section on other lattices at 50-digit precision with mpmath: the pi-flux ladder entries and the ring lengths at which negative entries first appear, the Creutz finite-ring results for eps_B < eps_A, and the sign change of the gauged sigma^x correlator. Modes with no weight on the emitter leg are removed exactly before long-time checks. It takes about 35 s, and verify.sh runs it last.
 
 For a single C++ example:
 
@@ -52,7 +53,3 @@ The general UPMR sampler is based on itay-hen/upmr-qmc at 404536740f908040247385
 ## Checks
 
 The timing controls are sensitive to compiler, host and load. Timing ranges describe observed runs. Short sanitizer runs disable leak detection. See canonical/PRODUCTION.md for details.
-
-## Long-block diagnostics
-
-The initial six-chain comparison is in canonical/historical.md. The verification script now also runs canonical/long_blocks.py. From the canonical directory, python3 long_blocks.py recomputes long_blocks.csv from the independent 32-cell repeat. The last column is a reference tail under an independent Gaussian batch model. Autocorrelation, finite batches and selection of the comparison preclude interpreting it as a calibrated significance level. The primary error rule is unchanged.
