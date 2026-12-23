@@ -53,3 +53,7 @@ The general UPMR sampler is based on itay-hen/upmr-qmc at 404536740f908040247385
 ## Checks
 
 The timing controls are sensitive to compiler, host and load. Timing ranges describe observed runs. Short sanitizer runs disable leak detection. See canonical/PRODUCTION.md for details.
+
+## Autocorrelation runs
+
+The directory `autocorrelation` holds the block data and analysis for the section on autocorrelation times and cost scaling. See its `README.md`.
