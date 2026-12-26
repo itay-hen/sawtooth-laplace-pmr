@@ -11,14 +11,22 @@
 //  * no allocation per call (caller-owned scratch).
 #pragma once
 #include <algorithm>
+#include <cstring>
+#include <cfenv>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
 
-struct OpitzScratch { std::vector<double> a, v, t; };
+struct OpitzScratch {
+    std::vector<double> a, v, t;
+    // Only the scalar survives a fresh Opitz call. The three scratch arrays
+    // are initialized anew on every miss. No partial-list reuse is valid.
+    std::vector<double> nodes;
+    double scale = 0, value = 0;
+};
 
-static double log_dd(const double* E, int n1, double c, OpitzScratch& W) {
+static double fresh_log_dd(const double* E, int n1, double c, OpitzScratch& W) {
     const int L = n1 - 1;
     if (L == 0) return -c * E[0];
     double emin = E[0], emax = E[0];
@@ -55,4 +63,20 @@ static double log_dd(const double* E, int n1, double c, OpitzScratch& W) {
     const double res = L * std::log(c) - c * emax + std::log(Sv) + Sl - L * std::log(s);
     if (!(Sv > 0) || !std::isfinite(res)) { fprintf(stderr, "log_dd: non-finite result (L=%d)\n", L); exit(2); }
     return res;
+}
+
+static double log_dd(const double* E, int n1, double c, OpitzScratch& W) {
+#if !defined(PMR_NO_DD_CACHE) && !defined(PMR_REFERENCE_DD) && !defined(__FAST_MATH__)
+    if (n1 >= 4 && size_t(n1) <= (16u << 20)/sizeof(double) &&
+        std::fegetround() == FE_TONEAREST) {
+        if (W.nodes.size() == size_t(n1) && !std::memcmp(&W.scale, &c, sizeof c) &&
+            !std::memcmp(W.nodes.data(), E, n1*sizeof(double))) return W.value;
+        const double result = fresh_log_dd(E, n1, c, W);
+        W.nodes.assign(E, E+n1);
+        W.scale = c;
+        W.value = result;
+        return result;
+    }
+#endif
+    return fresh_log_dd(E, n1, c, W);
 }
