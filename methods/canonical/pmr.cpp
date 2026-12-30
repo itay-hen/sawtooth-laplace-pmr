@@ -1,6 +1,27 @@
 // Directed sawtooth PMR on occupation states (no photon contractions).
 // g++ -std=c++17 -O3 -march=native pmr.cpp -o pmr
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <numeric>
+#include <random>
+#include <vector>
+#include <map>
+#include <set>
+#include <memory>
+#include <functional>
+#include <array>
+#include <cstring>
+#ifdef PMR_V37
+#include "closed_proposal.hpp"
+#ifdef SUMMED
+#error "Closed occupation proposals require explicit roots"
+#endif
+#endif
 #ifdef HEN_UPMR
 #include "../upmr/sampler.hpp"
 #endif
@@ -124,7 +145,38 @@ void init(){
 #endif
 int kind[9]={},success[9]={};
 State y;
+#ifdef PMR_V37
+// The actual alphabet is directed. Complete inverse labels only in the
+// auxiliary proposal and reject them before entering the native scorer.
+long v37_trials=0,v37_changes=0;
+bool collective(State& c){
+    static auto moves=[](){
+        pmr37::List dims(3*L,-(N+1));
+        for(int i=2*L;i<3*L;++i) dims[i]=-2;
+        vector<pmr37::Shift> shifts;
+        for(auto t:hop) shifts.push_back({{t.src,-1},{t.dst,1}});
+        return make_unique<pmr37::Proposal>(dims,shifts);
+    }();
+    ++v37_trials;
+    y.z=c.z; y.word=c.word;
+    double ratio;
+    if(!moves->draw(y.z,y.word,rng(),ratio)) return false;
+    if(accumulate(y.z.begin(),y.z.end(),0)!=N) return false;
+    reserveq(int(y.word.size())+N+2);
+#ifdef HEN_UPMR
+    // Type 8 retraces a whole root and word using the directed DD state.
+    if(!engine->attempt(y,8,0,ratio,log(U()))) return false;
+#else
+    y.logw=score(y);
+    if(!(log(U())<ratio+y.logw-c.logw)) return false;
+#endif
+    swap(y,c); ++v37_changes; return true;
+}
+#endif
 bool update(State& c){
+#ifdef PMR_V37
+ if(U()<.125)return collective(c);
+#endif
  int q=c.word.size(),stride=J/L;double ratio=0;
  double u=U();int type,rotation=0;
 #ifdef TRIAL
@@ -277,6 +329,9 @@ int main(int argc,char**v){
  cerr<<setprecision(12)<<"checks "<<engine->checks<<" maxerr "<<engine->maxerr<<" shifts "<<engine->dds_shift<<" edits "<<engine->dds_upd<<" rebuilds "<<engine->dds_rebuild<<" fallback "<<engine->dds_fallback<<" ";
  engine.reset();divdiff_clear_up();
  #endif
+#ifdef PMR_V37
+ cerr<<"v37 "<<v37_changes<<"/"<<v37_trials<<" ";
+#endif
  cerr<<"seconds "<<chrono::duration<double>(Clock::now()-start).count()<<" dd "<<nde;
  for(int i=0;i<9;i++)cerr<<" "<<success[i]<<"/"<<kind[i];cerr<<"\n";
 }
